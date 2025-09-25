@@ -1,0 +1,58 @@
+Definir limite_inferior, limite_superior, intentos_maximos, numero_aleatorio, intento_usuario Como Entero 
+ 
+
+Definir intentos_realizados Como Entero 
+ 
+
+Definir adivinado Como Logico 
+ 
+
+// 1. Solicitar el rango y los intentos 
+Escribir "Ingrese el límite inferior del rango: " 
+Leer limite_inferior 
+Escribir "Ingrese el límite superior del rango: " 
+Leer limite_superior 
+Escribir "Ingrese la cantidad de intentos máximos: " 
+Leer intentos_maximos 
+ 
+
+// 2. Generar un número aleatorio dentro del rango 
+numero_aleatorio <- Aleatorio(limite_inferior, limite_superior) 
+ 
+
+// 3. Implementar el proceso de adivinanza 
+intentos_realizados <- 0 
+adivinado <- Falso 
+ 
+
+Mientras intentos_realizados < intentos_maximos y adivinado = Falso Hacer 
+Escribir "Ingrese un número para adivinar: " 
+Leer intento_usuario 
+intentos_realizados <- intentos_realizados + 1 
+ 
+
+Si intento_usuario = numero_aleatorio Entonces 
+Escribir "¡Felicitaciones! Adivinaste el número en ", intentos_realizados, " intentos." 
+adivinado <- Verdadero 
+ 
+
+Sino 
+ 
+
+Si intento_usuario < numero_aleatorio Entonces 
+Escribir "El número es mayor. Inténtalo de nuevo." 
+ 
+
+Sino 
+Escribir "El número es menor. Inténtalo de nuevo." 
+FinSi 
+FinSi 
+FinMientras 
+ 
+
+// Si no adivinó dentro de los intentos permitidos 
+Si adivinado = Falso Entonces 
+Escribir "Lo siento, no adivinaste el número. El número era: ", numero_aleatorio 
+FinSi 
+
+FinAlgoritmo
